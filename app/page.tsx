@@ -2,7 +2,20 @@
 
 import { useState } from "react";
 
-const ventures = [
+type Venture = {
+  name: string;
+  tag: string;
+  status: string;
+  desc: string;
+  url: string;
+  cta: string;
+  secondaryUrl: string | null;
+  secondaryCta: string | null;
+  img?: string;
+  imgAlt?: string;
+};
+
+const ventures: Venture[] = [
   {
     name: "ClipVault",
     tag: "CLIPPING PLATFORM",
@@ -62,6 +75,18 @@ const ventures = [
     cta: "Open Karyon Canvas",
     secondaryUrl: null,
     secondaryCta: null,
+  },
+  {
+    name: "Karyon Shield",
+    tag: "SECURITY TOOL",
+    status: "LIVE",
+    desc: "Open-source, post-quantum-ready security layer for any web app — attack blocking, AES-256-GCM secrets vault, auth crypto and a leaked-key scanner. Monitor first, block after review.",
+    url: "https://shield.karyonailabs.org",
+    cta: "Open Karyon Shield",
+    secondaryUrl: "https://forge.karyonailabs.org/karyon-shield/",
+    secondaryCta: "How it works",
+    img: "https://shield.karyonailabs.org/assets/sim.jpg",
+    imgAlt: "Karyon Shield live simulator blocking an attack with 403",
   },
   {
     name: "Karyon Clips",
@@ -228,6 +253,15 @@ function Card({ v }: { v: (typeof ventures)[number] }) {
         </span>
       </div>
       <h3 className="mb-2 text-xl font-bold text-white">{v.name}</h3>
+      {v.img && (
+        /* eslint-disable-next-line @next/next/no-img-element */
+        <img
+          src={v.img}
+          alt={v.imgAlt ?? v.name}
+          loading="lazy"
+          className="mb-4 w-full rounded-lg border border-emerald-400/30"
+        />
+      )}
       <p className="mb-6 flex-1 leading-relaxed text-zinc-400">{v.desc}</p>
       <a
         href={v.url}
